@@ -1,0 +1,46 @@
+:root {
+  --background-app: #ffffff;
+  --background-sidebar: #ffffff;
+  --background-header: #ffffff;
+  --background-tertiary: #0909090d;
+  --background-hover: #f2f3f5;
+  --background-chat-active: #eef5ff;
+  --background-alert: #fff2f0;
+  --border-alert: #ffccc7;
+
+  --divider-secondary: #0c0d0e0f;
+
+  --chat-bg-gradient: linear-gradient(15deg, #99dce8 0%, #8acdf1 46%, #73b8f7 100%);
+  --avatar-gradient: linear-gradient(135deg, #4da3ff 0%, #1677ff 100%);
+
+  --text-primary: #060708;
+  --text-secondary: #060708ad;
+  --text-tertiary: #06070885;
+  --text-placeholder: #8c959f;
+  --text-alert: #e64646;
+
+  --bubbles-text-time: #06070885;
+  --bubbles-text-blue: #0784b8;
+
+  --font-detail-size: 15px;
+
+  --button-primary: #007aff;
+  --button-background-color-hovered: #479fff;
+  --button-border-radius: 18px;
+
+  --bubbles-background-bubble-gradient-step-1: #e9fdff;
+  --bubbles-background-bubble-gradient-step-2: #e9fdff;
+  --bubbles-background-bubble-gradient-step-3: #e9fdff;
+
+  --sidebar-width: 320px;
+  --header-height: 64px;
+
+  --msg-radius: 18px;
+  --msg-radius-grouped: 6px;
+
+  --radius-control: 12px;
+  --radius-composer: 16px;
+  --radius-card: 24px;
+
+  --transition-fast: 0.15s ease;
+}
