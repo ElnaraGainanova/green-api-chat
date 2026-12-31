@@ -37,6 +37,9 @@ export const useChatPolling = (
               const msgText =
                 body.messageData?.textMessageData?.textMessage ||
                 body.messageData?.extendedTextMessageData?.text;
+              const msgDate = body.timestamp
+                ? new Date(body.timestamp * 1000)
+                : new Date();
 
               if (msgText && normalizedChatId && isMounted) {
                 onNewMessageRef.current({
@@ -44,7 +47,7 @@ export const useChatPolling = (
                   chatId: normalizedChatId,
                   text: msgText,
                   sender: 'them',
-                  timestamp: new Date().toLocaleTimeString('ru-RU', {
+                  timestamp: msgDate.toLocaleTimeString('ru-RU', {
                     hour: '2-digit',
                     minute: '2-digit',
                   }),

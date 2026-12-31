@@ -24,6 +24,7 @@ export interface GreenApiNotification {
   body?: {
     typeWebhook?: string;
     idMessage?: string;
+    timestamp?: number;
     senderData?: {
       chatId?: string;
       senderPhoneNumber?: number | string;

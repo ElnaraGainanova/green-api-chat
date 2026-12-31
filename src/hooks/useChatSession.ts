@@ -20,9 +20,18 @@ export function useChatSession(creds: Credentials | null) {
     [activeChatId, messagesByChat]
   );
 
+  const bumpChatToTop = useCallback(
+    (chatId: string) => {
+      setChats((prev) =>
+        prev[0] === chatId ? prev : [chatId, ...prev.filter((id) => id !== chatId)]
+      );
+    },
+    [setChats]
+  );
+
   const handleIncomingMessage = useCallback(
     ({ chatId, ...message }: IncomingMessageEvent) => {
-      setChats((prev) => (prev.includes(chatId) ? prev : [chatId, ...prev]));
+      bumpChatToTop(chatId);
 
       setMessagesByChat((prev) => {
         const chatMessages = prev[chatId] ?? [];
@@ -35,18 +44,18 @@ export function useChatSession(creds: Credentials | null) {
         };
       });
     },
-    [setChats, setMessagesByChat]
+    [bumpChatToTop, setMessagesByChat]
   );
 
   useChatPolling(creds, handleIncomingMessage);
 
   const createChat = useCallback(
     (chatId: string) => {
-      setChats((prev) => (prev.includes(chatId) ? prev : [chatId, ...prev]));
+      bumpChatToTop(chatId);
       setActiveChatId(chatId);
       setSendError(null);
     },
-    [setChats, setActiveChatId]
+    [bumpChatToTop, setActiveChatId]
   );
 
   const selectChat = useCallback(
@@ -89,6 +98,8 @@ export function useChatSession(creds: Credentials | null) {
         timestamp,
       };
 
+      bumpChatToTop(currentChat);
+
       setMessagesByChat((prev) => ({
         ...prev,
         [currentChat]: [...(prev[currentChat] ?? []), newMessage],
@@ -114,7 +125,7 @@ export function useChatSession(creds: Credentials | null) {
         throw err;
       }
     },
-    [creds, activeChatId, setMessagesByChat]
+    [creds, activeChatId, bumpChatToTop, setMessagesByChat]
   );
 
   return {
